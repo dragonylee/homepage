@@ -6,7 +6,7 @@
 
 - `site/index.html`：页面内容。
 - `site/assets/style.css`：页面样式。
-- `.github/workflows/pages.yml`：手动发布 GitHub Pages，仅上传 `site/`。
+- `.github/workflows/pages.yml`：自动或手动发布 GitHub Pages，仅上传 `site/`。
 
 图片、脚本等静态资源放在 `site/assets/` 中，使用相对路径，以兼容 `/homepage/` 子路径。
 
@@ -28,16 +28,15 @@ git commit -m "Update homepage"
 git push
 ```
 
-## 将来发布到 GitHub Pages
+## 发布到 GitHub Pages
 
-仓库初始为私有，尚未启用 Pages。提交代码不会自动发布。
+仓库为公开仓库，使用免费的 GitHub Pages，以 GitHub Actions 作为发布来源。
 
-1. 个人私有仓库使用 Pages 需要 GitHub Pro 等支持的套餐；GitHub Free 需使用公开仓库。是否升级套餐或公开仓库，由仓库所有者届时决定。
-2. 打开仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。
-3. 打开 **Actions → Publish GitHub Pages → Run workflow**，选择 `main` 并运行。
-4. 等待工作流成功，访问 `https://dragonylee.github.io/homepage/`。
+1. 将 `site/` 或发布工作流的修改推送到 `main`，自动触发发布。
+2. 也可以打开 **Actions → Publish GitHub Pages → Run workflow**，选择 `main` 手动运行。
+3. 等待工作流成功，访问 `https://dragonylee.github.io/homepage/`。
 
-后续修改推送后，重新运行该工作流即可发布。网站发布后网页内容公开可访问，即使源码仓库保持私有。
+仓库和网页内容均公开。不要提交密码、Token 或其他私密资料。仅修改 README 不触发自动发布。
 
 若未来希望使用根网址 `https://dragonylee.github.io/`，需要将仓库命名为 `dragonylee.github.io`；当前按项目文件夹名使用 `homepage`。
 
